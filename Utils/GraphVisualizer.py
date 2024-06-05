@@ -72,15 +72,16 @@ class GraphVisualizer:
                 if (image == 4):
                     if (load):
                         custom_lines = [Line2D([0], [0], color='red', lw=2), Line2D([0], [0], color='green', lw=2),Line2D([0], [0], color='blue', lw=2,linestyle = ':')]
-                        ax[variable, drone].legend(custom_lines, ['With load', 'Target','Without load'], bbox_to_anchor = (1.05,1.08))   
+                        ax[variable, drone].legend(custom_lines, ['Con carga', 'Target','Sin carga'], bbox_to_anchor = (1.05,1.08))   
                     else: 
                         custom_lines = [Line2D([0], [0], color='red', lw=2), Line2D([0], [0], color='green', lw=2)]
-                        ax[variable, drone].legend(custom_lines, ['Simulation', 'Target'], bbox_to_anchor = (1.05,1.08))   
+                        ax[variable, drone].legend(custom_lines, ['Simulación', 'Target'],  bbox_to_anchor=(1.5, 1.08),loc='upper right')   
+                        
                         
                 if (drone == 0): # Print the variable in each row
                     ax[variable, drone].set_ylabel(variables[variable])
                     
-                if (variable == len(variables)-1): 
+                if (variable == len(variables)-4): 
                     ax[variable, drone].set_xlabel(r'Time (s)')  # Add the x-axis label of the last row
         
                 ax[variable, drone].grid(linestyle = '--', linewidth = 0.5) # Adds grid
@@ -107,7 +108,7 @@ class GraphVisualizer:
         print('Saving graph')
         delay = 16
         quadcopters_number = 4
-        filename_test2 = ".\\DataBase\\Test Results\\Test 1\\Test1_Trajectory"+str(trajectoryNumber)+"_Results.xlsx"    
+        filename_test2 = ".\\DataBase\\Test Results\\Test 2\\Test2_Trajectory"+str(trajectoryNumber)+"_Results.xlsx" 
         filename_Test = ".\\DataBase\\Test Results\\Test_Trajectory"+str(trajectoryNumber)+"_Results.xlsx"
 
         results, sheets = ExcelFileManager.readExcelFile(filename_Test) # Open and read the file
@@ -119,7 +120,7 @@ class GraphVisualizer:
         for sheet in range (len(sheets)): # Fill the dataset with the data from the file
             for variable in range (16): 
                 dataset[sheet][variable].extend(results[sheets[sheet]].to_numpy().transpose().tolist()[variable])
-                dataset_test2[sheet][variable].extend(results2[sheets2[sheet]].to_numpy().transpose().tolist()[variable])
+                dataset_test2[sheet][variable].extend(results2[sheets2[sheet+4]].to_numpy().transpose().tolist()[variable])
 
 
         variables = ["x(m)","y(m)","z(m)","Error x","Error y","Error z"] #Variable names per row
@@ -142,7 +143,7 @@ class GraphVisualizer:
             for drone in range (quadcopters_number): #Columns
                 if(variable < 3): # In the first 3 rows print the target, simulation and prediction data for each axis (x,y and z)
                     ax[variable, drone].plot(dataset[drone][0],dataset[drone][variable+4],"g")
-                    ax[variable, drone].plot(dataset[drone][0][delay+2:],dataset[drone][variable+7][delay+2:],"b",linestyle = '--')
+                    ax[variable, drone].plot(dataset_test2[drone][0],dataset_test2[drone][variable+1],"c")
                     ax[variable, drone].plot(dataset[drone][0],dataset[drone][variable+1],"r")
             
                 else: # In the next 3 rows print the error of each axis
@@ -153,12 +154,12 @@ class GraphVisualizer:
                     ax[variable, drone].set_title(r'Quadcopter '+str(image-1))
 
                 if (image == 4):
-                    custom_lines = [Line2D([0], [0], color='red', lw=2), Line2D([0], [0], color='green', lw=2),Line2D([0], [0], color='blue', lw=2,linestyle = ':')]
-                    ax[variable, drone].legend(custom_lines, ['Simulation', 'Target','Prediction'], bbox_to_anchor = (1.05,1.08)) 
+                    custom_lines = [Line2D([0], [0], color='green', lw=2), Line2D([0], [0], color='red', lw=2),Line2D([0], [0], color='cian', lw=2,linestyle = ':')]
+                    ax[variable, drone].legend(custom_lines, ['Target','W Controller','WO Controller'], bbox_to_anchor=(1.25, 1), loc='upper right') 
                     
                 if (image == 16):
                     custom_lines = [Line2D([0], [0], color='red', lw=2),Line2D([0], [0], color='c', lw=2,linestyle = ':')]
-                    ax[variable, drone].legend(custom_lines, ['W Controller', 'WO Controller'], bbox_to_anchor = (1.05,1.08))   
+                    ax[variable, drone].legend(custom_lines, ['W Controller', 'WO Controller'], bbox_to_anchor=(1.25, 1),loc='upper right')   
             
                 if (drone == 0): # Print the variable in each row
                     ax[variable, drone].set_ylabel(variables[variable])

@@ -49,11 +49,9 @@ class Swarm:
             self.quadcopters[quadcopter].set_controller()
             self.quadcopters[quadcopter].set_velocities()
             
-            # if self.quadcopters[0].t > 0.1:
             self.update_trajectory(quadcopter)
             self.update_target_positions(quadcopter, iteration)
             
-            # self.quadcopters[quadcopter].trajectory = self.quadcopters[quadcopter].targetPos
 
     def update_trajectory(self,quadcopter):
         if(self.simulationMode == SIMULATION_WITH_OPTIMIZER or self.simulationMode == SIMPLE_SIMULATION):
@@ -70,12 +68,12 @@ class Swarm:
         if(quadcopter == 0):
             target = (self.quadcopters[0].initPos + self.trajectory.iloc[int(round(self.quadcopters[0].t-1)), [0, 1, 2]]).tolist()
             self.calculatedPositions = self.cooperativeMultiAgentGraph.calculatePosition(target)
-        # self.quadcopters[quadcopter].targetPos = self.calculatedPositions[:, quadcopter]
+        
         self.quadcopters[quadcopter].trajectory = self.calculatedPositions[:, quadcopter]
 
     def update_trajectory_from_file(self,quadcopter):
-        # self.quadcopters[quadcopter].targetPos = (self.quadcopters[quadcopter].initPos + self.trajectory.iloc[int(round(self.quadcopters[0].t-1)), [0, 1, 2]]).tolist()
         self.quadcopters[quadcopter].trajectory = (self.quadcopters[quadcopter].initPos + self.trajectory.iloc[int(round(self.quadcopters[0].t-1)), [0, 1, 2]]).tolist()
+    
     def update_target_positions(self, quadcopter, iteration):
         
         if(self.simulationMode == SIMPLE_SIMULATION or self.simulationMode == SIMULATION_WITH_COOPERATIVE_TRAJECTORY):
@@ -108,7 +106,7 @@ class Swarm:
         if iteration >= (16+1)*2:
             self.quadcopters[quadcopter].predict_unloaded_behavior()
             self.quadcopters[quadcopter].calculate_loaded_position_error()
-            self.quadcopters[quadcopter].gradient_descent(iteration)
+            # self.quadcopters[quadcopter].gradient_descent(iteration)
                 
     def get_initial_positions_matrix(self, axis = np.array([1,1,1])):
         initialPosition = np.zeros((np.sum(axis), self.size))
@@ -119,20 +117,34 @@ class Swarm:
     
     def get_relative_initial_distances(self):
         
-        positions = np.array(self.initialPosition)
-        relations = np.array([[1.,1.,1.,1.],[0.,0.,0.,0.],[0.,0.,0.,0.],[0.,0.,0.,0.]])
-        dot_product = np.dot(positions, relations)
-        distances = positions - dot_product
-        diagonal = np.array([np.diag(distances[0]),np.diag(distances[1]),np.diag(distances[2])])
-        m, n = relations.shape   
-        mask = np.zeros((3, m, n), dtype=int)
+        self.relativeDistances = np.array([[[              0,  0,  0,  0],
+                                   [-7.02092717e-10,  0,  0,  0],
+                                   [-1.48400015e+00,  0,  0,  0],
+                                   [-1.48400015e+00,  0,  0,  0]],
+                            
+                                  [[              0,  0,  0,  0],
+                                   [ 1.48400021e+00,  0,  0,  0],
+                                   [ 1.48400009e+00,  0,  0,  0],
+                                   [-2.58062889e-07,  0,  0,  0]],
 
-        for axis in range(3):
-            for i in range(n):
-                mask[axis, :, i] = relations[i]
+                                  [[              0,  0,  0,  0],
+                                   [-4.99442258e-06,  0,  0,  0],
+                                   [-4.58500691e-03,  0,  0,  0],
+                                   [-4.46894682e-03,  0,  0,  0]]])
+        
+        # positions = np.array(self.initialPosition)
+        # relations = np.array([[1.,1.,1.,1.],[0.,0.,0.,0.],[0.,0.,0.,0.],[0.,0.,0.,0.]])
+        # dot_product = np.dot(positions, relations)
+        # distanc  es = positions - dot_product
+        # diagonal = np.array([np.diag(distances[0]),np.diag(distances[1]),np.diag(distances[2])])
+        # m, n = relations.shape   
+        # mask = np.zeros((3, m, n), dtype=int)
+
+        # for axis in range(3):
+        #     for i in range(n):
+        #         mask[axis, :, i] = relations[i]
     
-        self.relativeDistances = np.array([np.dot(diagonal[0],mask[0]), np.dot(diagonal[1],mask[1]), np.dot(diagonal[2],mask[2])])
-
+        # self.relativeDistances = np.array([np.dot(diagonal[0],mask[0]), np.dot(diagonal[1],mask[1]), np.dot(diagonal[2],mask[2])])
 
             
         

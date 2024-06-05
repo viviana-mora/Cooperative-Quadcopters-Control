@@ -51,12 +51,12 @@ class Simulation:
         if self.simulationMode in [SIMULATION_WITH_OPTIMIZER, COMPLETE_SIMULATION]:
             
             self.excelFileManager.exportCompleteDataset(self.dataset, self.swarm.load, self.swarm.trajectoryType,self.swarm.trajectoryNumber, self.allPredictions, self.allPositionErrors)
-            self.graphVisualizer.plotCompleteDataset(self.swarm.trajectoryNumber, True, self.swarm.trajectoryType)
+            # self.graphVisualizer.plotCompleteDataset(self.swarm.trajectoryNumber, True, self.swarm.trajectoryType)
         
         elif self.simulationMode in [SIMPLE_SIMULATION, SIMULATION_WITH_COOPERATIVE_TRAJECTORY]:
             
             self.excelFileManager.exportSimpleDataset(self.dataset, self.swarm.load, self.swarm.trajectoryType,self.swarm.trajectoryNumber)
-            self.graphVisualizer.plotSimpleDataset(self.swarm.trajectoryNumber, self.swarm.load, True, self.swarm.trajectoryType)
+            # self.graphVisualizer.plotSimpleDataset(self.swarm.trajectoryNumber, self.swarm.load, True, self.swarm.trajectoryType)
 
         print('Program ended') 
     
