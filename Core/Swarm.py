@@ -119,6 +119,21 @@ class Swarm:
     
     def get_relative_initial_distances(self):
         
+        # self.relativeDistances = np.array([[[              0,  0,  0,  0],
+        #                            [-7.02092717e-10,  0,  0,  0],
+        #                            [-1.48400015e+00,  0,  0,  0],
+        #                            [-1.48400015e+00,  0,  0,  0]],
+                            
+        #                           [[              0,  0,  0,  0],
+        #                            [ 1.48400021e+00,  0,  0,  0],
+        #                            [ 1.48400009e+00,  0,  0,  0],
+        #                            [-2.58062889e-07,  0,  0,  0]],
+
+        #                           [[              0,  0,  0,  0],
+        #                            [-4.99442258e-06,  0,  0,  0],
+        #                            [-4.58500691e-03,  0,  0,  0],
+        #                            [-4.46894682e-03,  0,  0,  0]]])
+
         positions = np.array(self.initialPosition)
         relations = np.array([[1.,1.,1.,1.],[0.,0.,0.,0.],[0.,0.,0.,0.],[0.,0.,0.,0.]])
         dot_product = np.dot(positions, relations)

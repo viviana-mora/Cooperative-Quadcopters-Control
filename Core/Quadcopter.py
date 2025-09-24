@@ -38,15 +38,19 @@ class Quadcopter:
     
         self.objectHandle = sim.getObject("./"+str(name));
         self.scriptHandle = sim.getScript(1,self.objectHandle);
-        self.sim = sim 
+        self.sim = sim
 
         self.sim.setObjectParent(self.targetObj,-1,True)
         
-        self.kP = np.ones(3)*2.3
-        self.kI = np.ones(3)*0.65
-        self.kD = np.ones(3)*0.05
+        self.kP = np.ones(3)*14.532
+        self.kI = np.ones(3)*4.59775
+        self.kD = np.ones(3)*2.4584
         
-  
+        
+        # self.kP = np.ones(3)*0.3
+        # self.kI = np.ones(3)*0.01
+        # self.kD = np.ones(3)*0.04
+        
         self.e = 0
         self.prevEuler = 0
         
@@ -71,7 +75,15 @@ class Quadcopter:
         self.ownFramePos = [ 0.738 - self.pos[0],
                             -0.755 - self.pos[1],
                             1.6505 - self.pos[2]]
-
+        
+        self.kP *= 2 / 14.532
+        self.kI *= 0.65 / 4.59775
+        self.kD *= 0.05 / 2.4584
+        
+        print(self.kP)
+        print(self.kI)
+        print(self.kD)
+        
         self.trajectory = self.targetPos
 
     def get_parameters(self):

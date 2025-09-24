@@ -119,7 +119,7 @@ class GraphVisualizer:
         for sheet in range (len(sheets)): # Fill the dataset with the data from the file
             for variable in range (16): 
                 dataset[sheet][variable].extend(results[sheets[sheet]].to_numpy().transpose().tolist()[variable])
-                dataset_test2[sheet][variable].extend(results2[sheets2[sheet]].to_numpy().transpose().tolist()[variable])
+                dataset_test2[sheet][variable].extend(results2[sheets2[sheet+4]].to_numpy().transpose().tolist()[variable])
 
 
         variables = ["x(m)","y(m)","z(m)","Error x","Error y","Error z"] #Variable names per row
